@@ -1,0 +1,46 @@
+# Primeiro instalar o Python3 no openbsd
+   $ pkg_add py3-pip
+# Verificar onde o python3 foi instalado
+   $ which python3  --> /usr/local/bin/python
+
+# setar o caminho dentro do ansible.cfg ou hosts.yaml
+    -- > em teste, funcionou perfeitamente dentro do ansible.cfg
+
+[defaults]
+inventory = /home/manager/ansible/hosts.yaml
+interpreter_python = /usr/local/bin/python3
+vault_password_file = /etc/ansible/vault.pwd
+
+
+% Configurar o arquivo doas.conf
+# vire root
+    $ su
+# verificar se existe o arquivo doas.cfg
+    $ cat /etc/doas.conf
+# caso não exista, crie o arquivo doas.cfg dentro do etc
+    $ vi /etc/doas.conf
+# coloque os parametros dentro do wheel
+ ---- > para permitir usuarios wheel ( sudo ) acesso ao doas
+    $ permit :wheel
+ ---- > para os usuarios terem que colocar a senha apenas uma vez
+    $ permit persist :wheel
+
+# dentro do hosts:
+
+# adicionar 2 parametros dentro do host do openbsd
+    $ ansible_become_method: doas
+    $ ansible_become: true
+
+    exemplo:
+
+all:
+  children:
+    Hawk:
+      hosts:
+          openbsd:
+           ansible_host: 192.168.17.167
+           ansible_user: manager
+           ansible_become_pass: "1516319"
+           ansible_become: true
+           ansible_become_method: doas
+           interpreter_python: /usr/local/bin/python3.10

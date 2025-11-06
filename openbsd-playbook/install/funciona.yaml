@@ -1,0 +1,9 @@
+---
+- name:
+  hosts: openbsd
+  become: yes
+  tasks:
+    - name: make sure nmap is installed
+      openbsd_pkg:
+        name: nmap
+        state: latest 

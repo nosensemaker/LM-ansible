@@ -1,0 +1,14 @@
+# criar-usuario-com-variavel
+---
+- name: Remove User
+  hosts: all
+  become: true
+  vars:
+    username: "master"
+  tasks:
+    - name: Removing user '{{ username }}'
+      ansible.builtin.user:
+        name: "{{ username }}"
+        remove: yes
+        force: yes
+        state: absent

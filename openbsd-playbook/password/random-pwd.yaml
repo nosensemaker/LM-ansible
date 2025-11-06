@@ -1,0 +1,35 @@
+#generate password
+---
+- hosts: localhost
+  name: Generate a password with constraints
+  gather_facts: no
+  become: false
+  vars:
+
+  tasks:
+    - name: Generate password
+      set_fact:
+        generated_password: "{{ lookup('community.general.random_string', length=12, min_lower=1, min_upper=1, min_numeric=1, min_special=1, override_special='-_=+!#$()[]') }}"
+    - name: Verify the generate password
+      debug:
+        var: generated_password
+    - name: Verify Cript
+      ansible.builtin.shell: cat /home/manager/ansible/openbsd-playbook/password/password.yaml
+      register: cript
+    - name: Decript 
+      ansible.builtin.shell: ansible-vault decrypt /home/manager/ansible/openbsd-playbook/password/password.yaml
+      when: cript.stdout.find('ANSIBLE_VAULT') != -1
+    - name: Change Password.yaml
+      ansible.builtin.replace:
+        path: /home/manager/ansible/openbsd-playbook/password/password.yaml
+        regexp: 'password: .{12}'
+        replace: "password: {{ generated_password }}"   
+    - name: Encrypt
+      ansible.builtin.shell:
+        cmd: ansible-vault encrypt /home/manager/ansible/openbsd-playbook/password/password.yaml
+    - name: Backup
+      ansible.builtin.copy:
+        src: /home/manager/ansible/openbsd-playbook/password/password.yaml
+        dest: /home/manager/ansible/backup
+        backup: true
+

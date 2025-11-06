@@ -1,0 +1,23 @@
+all:
+  children:
+    Hawk:
+      hosts:
+        yui:
+          ansible_host: 192.168.17.167
+          ansible_user: manager
+          ansible_become_pass: "1516319"
+          ansible_become: yes
+          ansible_become_method: sudo
+        shi:
+          ansible_host: 192.168.17.165
+          ansible_ssh_pass: "1516319"
+          ansible_user: manager
+          ansible_become_pass: "1516319"
+          ansible_become: yes
+          ansible_become_method: sudo
+        yon:
+          ansible_host: 192.168.17.168
+          ansible_user: manager
+          ansible_become_pass: "1516319"
+          ansible_become: yes
+          ansible_become_method: sudo

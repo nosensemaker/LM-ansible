@@ -1,0 +1,10 @@
+#decript 
+---
+- hosts: localhost
+  name: Decript 
+  gather_facts: no
+  become: false
+  tasks:
+    - name: Decripting
+      ansible.builtin.shell:
+        cmd: ansible-vault decrypt /home/manager/ansible/password.yaml

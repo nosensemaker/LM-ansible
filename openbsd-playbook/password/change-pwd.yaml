@@ -1,0 +1,24 @@
+# criar-usuario-com-variavel
+---
+- name: Create user
+  hosts: openbsd
+  become: true
+  vars:
+     password: "{{ vars[username]['password']}}"
+  tasks:
+    - name: pegando senh1a
+      include_vars:
+        file: password.yaml
+    - name: Debug user {{ username }}
+      debug:
+        msg: "{{ vars[username]['password'] }}"
+    - name: Create user {{ username }}
+      ansible.builtin.user:
+        name: "{{ username }}"
+        comment: "{{ comment }}"
+        password: "{{ password | password_hash('bcrypt') }}"
+        update_password: always
+        create_home: yes
+        shell: /bin/ksh
+        groups: wheel
+        state: present

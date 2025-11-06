@@ -1,0 +1,24 @@
+# criar-usuario-com-variavel
+---
+- name: Create user
+  hosts: all
+  become: true
+  vars:
+    password: "{{ vars[username]['password']}}"
+  tasks:
+    - name: pegando senha
+      include_vars:
+        file: password.yaml
+    - name: Debug user {{ username }}
+      debug:
+        msg: "{{ vars[username]['password'] }}"
+    - name: Create user {{ username }}
+      ansible.builtin.user:
+        name: "{{ username }}"
+        comment: "{{ comment }}"
+        password: "{{ password | password_hash('sha512') }}"
+        update_password: always
+        create_home: yes
+        shell: /bin/bash
+        groups: sudo
+        state: present

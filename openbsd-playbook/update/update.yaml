@@ -1,0 +1,12 @@
+---
+- name:
+  hosts: openbsd
+  become: true
+  tasks:
+    - name: updating the system
+      ansible.builtin.shell: |
+        syspatch
+        pkg_add -u
+    - name: creating log
+      ansible.builtin.shell: |
+        pkg_info > /var/log/pkg_update.log

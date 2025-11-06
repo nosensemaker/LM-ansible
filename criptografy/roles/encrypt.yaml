@@ -1,0 +1,10 @@
+#decript 
+---
+- hosts: localhost
+  name: Encript 
+  gather_facts: no
+  become: false
+  tasks:
+    - name: Encripting
+      ansible.builtin.shell:
+        cmd: ansible-vault encrypt /home/manager/ansible/password.yaml
